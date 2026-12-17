@@ -17,6 +17,27 @@ Ao mudar comportamento, suba a versão em **todos** os manifestos (`plugin.json`
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-17
+
+### Breaking
+
+- `/sdd-04-plan`: Steps **não** carregam corpo de função, classe ou teste. O plano é desenho
+  (path, comportamento, verificação). O fonte nasce no `/sdd-06-execute`.
+- Removido **`plan_depth`** (`snippets` / `contracts`), o arquivo `references/plan-depth.md`,
+  o campo **Profundidade** e a “frase permitida” de contracts. Planos que passavam com snippet
+  completo nos Steps passam a ser **reprovados** no gate de compliance.
+
+### Changed
+
+- **Interfaces** só quando necessário (outra task consome, paralelo compartilha tipo novo, ou a
+  spec já nomeou o contrato); caso contrário `—`.
+- **Plano de execução** (grafo/ordem) obrigatório quando há ≥2 tasks, dependência ou
+  `Paralelo? = sim`.
+- Compliance: corpo nos Steps = Crítico; ausência de corpo = esperado.
+- Templates `tasks-template` / `spec-template`, prompts do planejador/compliance, `/sdd-05-review`,
+  `prompt-implement` e Estágio 1 do Execute alinhados ao desenho sem fonte no plano.
+- TDD no plano: só ordem red → green e asserção em prosa.
+
 ## [1.3.0] - 2026-10-16
 
 ### Added

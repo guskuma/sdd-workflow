@@ -20,21 +20,6 @@
 | `tests/.../FooTest.<ext>` | criar / modificar | {uma frase} | T01 |
 | `src/.../Bar.<ext>` | modificar | {uma frase} | T02 |
 
-## Profundidade do plano (`plan_depth`)
-
-> Decidir **depois** do Mapa de arquivos, **antes** dos Steps. Ver árvore em `/sdd-04-plan`, `references/plan-depth.md`.
-
-| Campo | Valor |
-|-------|-------|
-| **plan_depth** | `snippets` \| `contracts` |
-| **Critério** | {ex.: maioria modificar → snippets · ≥8 criar → contracts · override do dev} |
-| **Override do dev?** | não \| sim |
-
-- **`snippets`:** step de código = snippet **completo** + verificação com comando/esperado.
-- **`contracts`:** step de código = assinaturas/esqueleto + **Produces**; verificação com teste **completo** (ou scaffold verificável). Corpo completo só se couber em 2–5 min; senão, só a frase permitida em `/sdd-04-plan`, `references/plan-depth.md`.
-- Override por task: campo **Profundidade** na tabela da task.
-- Override por fase: anotar na coluna/modo da fase ou no Critério.
-
 ## Progresso do Plan (ondas)
 
 > Preencher quando o plan em ondas estiver ativo (`/sdd-04-plan`, `references/plan-waves.md`). Sessão nova retoma por esta tabela — não pelo chat.
@@ -47,6 +32,8 @@
 | final | cross | pending \| ✅ | — / ✅ cross | `planned` só após esta |
 
 ## Plano de execução
+
+> Obrigatório quando há **duas ou mais tasks**, dependência ou `Paralelo? = sim`. Uma task só: sem grafo de agentes.
 
 ### Fases
 
@@ -82,16 +69,15 @@ T02 ──┘
 
 ---
 
-## T01: {título}
+## T01: {título} — exemplo com Interfaces travadas (T02 consome)
 
 | Campo | Valor |
 |-------|-------|
 | **Entregável** | O que existe ao final (arquivo, endpoint, teste) |
 | **Onde** | Paths exatos (ex.: `src/.../FooService.<ext>`) |
-| **Depende de** | — / T0X |
-| **Bloqueia** | T0Y |
-| **Paralelo com** | T02 (∥) — só se **Onde** disjunto |
-| **Profundidade** | _(opcional)_ `snippets` \| `contracts` — override do plan_depth |
+| **Depende de** | — |
+| **Bloqueia** | T02 |
+| **Paralelo com** | — |
 | **Requisitos** | RF/US da spec |
 
 ### Context pack
@@ -106,12 +92,10 @@ T02 ──┘
 
 ### Interfaces
 
-> Contrato para subagentes: a task seguinte **não** lê esta task — só o que está em **Produces**.
+> Travar assinatura **só se** outra task consome, tasks paralelas compartilham tipo novo, ou a spec já nomeou o contrato. Senão: `—`.
 
-- **Consumes:** {o que esta task usa de tasks anteriores ou do As Is — nomes/assinaturas exatos; ou `—` se for a primeira / só tipos existentes}
-  - ex.: `FooClient.send(req: Request): Response` (As Is) · `retry` de T01
-- **Produces:** {o que tasks posteriores dependem — nomes, params, retornos}
-  - ex.: `function retry<T>(op: () => T, times = 3): T` — lança após esgotar tentativas
+- **Consumes:** —
+- **Produces:** `function retry<T>(op: () => T, times = 3): T` — lança após esgotar tentativas
 
 ### O que será feito
 
@@ -120,16 +104,12 @@ T02 ──┘
 ### Steps
 
 > **Bite-sized:** 1 ação por step, alvo **2–5 min**. Exceção 2–10 min só com justificativa no step.  
-> **Iron Law:** artefato executável **suficiente para o `plan_depth` / Profundidade** + comando + output esperado.  
-> Sem TBD, "adicionar validação" ou "similar à T02" sem repetir artefato. Sem step de commit automático.
-
-#### Se `plan_depth` / Profundidade = `snippets` (exemplo)
+> **Iron Law:** nenhum corpo de função, classe ou teste nos Steps. Path + comportamento + verificação.  
+> Sem TBD, "adicionar validação" sem regras, ou "similar à T02" sem repetir o desenho. Sem step de commit automático.
 
 - [ ] **Step 1: Escrever teste que falha** (`tdd: true` ou N/A integração)
 
-```
-// trecho COMPLETO do teste — caminho exato do arquivo
-```
+Path: `tests/.../FooTest.<ext>`. Asserção: após 3 falhas, `retry` lança; com sucesso na 2ª tentativa, retorna o valor. Fonte do teste: Execute.
 
 - [ ] **Step 2: Rodar teste — confirmar FAIL**
 
@@ -137,13 +117,11 @@ T02 ──┘
 # comando de teste único do projeto (ver AGENTS.md — Gate de qualidade)
 ```
 
-Esperado: FAILURE — {motivo exato, ex.: "retry is not defined"}
+Esperado: FAILURE — {motivo, ex.: "retry is not defined"}
 
 - [ ] **Step 3: Implementação mínima**
 
-```
-// trecho COMPLETO de produção — caminho exato do arquivo
-```
+Path: `src/.../Foo.<ext>`. Comportamento: `retry` conforme Produces; sem retry infinito; sem mudar callers fora de Onde. Fonte: Execute.
 
 - [ ] **Step 4: Rodar teste — confirmar PASS**
 
@@ -161,40 +139,10 @@ Esperado: SUCCESS, 0 falhas
 
 Esperado: exit 0 — {evidência-chave}
 
-#### Se `plan_depth` / Profundidade = `contracts` (exemplo)
-
-- [ ] **Step 1: Fixar contrato em Interfaces + esqueleto**
-
-```
-// assinaturas / exports alinhados a Produces — caminho exato (sem corpo completo se >2–5 min)
-```
-
-- [ ] **Step 2: Escrever teste completo que trava o comportamento** (obrigatório em thin slice)
-
-```
-// teste COMPLETO — caminho exato
-```
-
-- [ ] **Step 3: Rodar teste — confirmar FAIL**
-
-```
-# comando (AGENTS.md)
-```
-
-Esperado: FAILURE — {motivo}
-
-- [ ] **Step 4: Implementação mínima que satisfaz o teste + Produces**
-
-> Corpo completo no Plan **só** se couber em 2–5 min. Senão, a única prosa permitida, com os três campos preenchidos:
-
-`Corpo mínimo que faça o teste {caminho-do-teste} falhar na asserção "{texto}" e depois passar, respeitando Produces {assinaturas}.`
-
-- [ ] **Step 5: Rodar teste — confirmar PASS** + gate iterativo (`AGENTS.md`)
-
 ### Definição de pronto (DoD)
 
 - [ ] Steps concluídos
-- [ ] Interfaces Consumes/Produces respeitadas (nomes/assinaturas)
+- [ ] Interfaces Consumes/Produces respeitadas (quando travadas)
 - [ ] Código + testes
 - [ ] Gate iterativo verde (skill `verification` em `executions.md`)
 - [ ] Revisão do `/sdd-06-execute` aprovada (Estágio 1 + Estágio 2 + receiving-review quando houver fix)
@@ -208,6 +156,44 @@ Documentação pública não é DoD desta task. Ela entra no checklist de `execu
 
 ---
 
-## T02: ...
+## T02: {título} — exemplo Interfaces `—` (sem consumidor novo; só ordem)
+
+| Campo | Valor |
+|-------|-------|
+| **Entregável** | ... |
+| **Onde** | `src/.../Bar.<ext>` |
+| **Depende de** | T01 |
+| **Bloqueia** | — |
+| **Paralelo com** | — |
+| **Requisitos** | RF/US |
+
+### Context pack
+
+- **Spec:** …
+- **Constraints:** ver [Global Constraints](#global-constraints)
+- **Padrão do repo:** …
+- **Arquivos vizinhos:** …
+- **Não fazer:** …
+
+### Interfaces
+
+- **Consumes:** `retry` de T01 (assinatura em T01 Produces)
+- **Produces:** —
+
+> Se T02 não expusesse nada a T03 e só usasse um nome já no As Is, Consumes/Produces poderiam ser ambos `—`. Ordem (Depende de T01) não exige assinatura nova além do que T01 já produziu.
+
+### Steps
+
+- [ ] **Step 1: …** Path + comportamento. Sem corpo de código.
+- [ ] **Step 2: Verificar** — comando do `AGENTS.md` + esperado.
+
+### Definição de pronto (DoD)
+
+- [ ] Steps concluídos
+- [ ] … (igual ao bloco DoD de T01)
+
+---
+
+## T0N: ...
 
 <!-- Repetir bloco por task -->

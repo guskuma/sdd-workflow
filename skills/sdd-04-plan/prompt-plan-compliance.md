@@ -20,7 +20,7 @@ NÃO edite arquivos. Você já revisou este escopo; Críticos da passada anterio
 
 ### Verificar agora
 1. Cada Crítico aberto foi resolvido no delta?
-2. A correção introduziu placeholder, Interface quebrada ou Step sem artefato no escopo tocado?
+2. A correção introduziu placeholder, corpo de código, Interface quebrada ou Step sem comportamento no escopo tocado?
 3. (fase-N/cross) Nomes Consumes/Produces ainda consistentes no que mudou?
 
 ### Retornar (mesmo formato fixo)
@@ -28,7 +28,6 @@ NÃO edite arquivos. Você já revisou este escopo; Críticos da passada anterio
 **Resultado:** ✅ | ❌
 **Crítico:** … | "nenhum"
 **Melhoria:** …
-**plan_depth:** …
 **Zero-context:** …
 **Evidência:** paths/seções do delta
 ```
@@ -41,9 +40,9 @@ Você revisa o PLANO SDD (não código). NÃO edite arquivos. NÃO implemente.
 ## Escopo desta review
 {skeleton | fase-N | cross}
 
-- skeleton → só Global Constraints, Mapa, plan_depth, tabela de Fases (títulos/IDs), impactos; NÃO exigir Steps
+- skeleton → só Global Constraints, Mapa, tabela de Fases (títulos/IDs), impactos; NÃO exigir Steps
 - fase-N → Constraints + Mapa + tasks **detalhadas da Fase {N}** + Interfaces/Produces das fases das quais {N} depende; NÃO reler Steps de outras fases
-- cross → cobertura RF/US global + consistência de nomes Interfaces entre fases + grafo; NÃO re-auditar cada Step já ✅ em fase-N
+- cross → cobertura RF/US global + consistência de nomes Interfaces entre fases + grafo/ordem quando ≥2 tasks; NÃO re-auditar cada Step já ✅ em fase-N
 
 ## Material (ler de verdade — só o necessário ao escopo)
 - Pasta da spec: {caminho-pasta-spec}
@@ -54,7 +53,7 @@ Você revisa o PLANO SDD (não código). NÃO edite arquivos. NÃO implemente.
 
 ## Premissa
 O executor no /sdd-06-execute será um subagente com ZERO contexto do chat.
-plan_depth vigente no escopo: {snippets | contracts | N/A se formato curto}
+O plano é desenho: comportamento + encaixe só se necessário. Corpo de código nos Steps = falha.
 tipo da spec: {feat|fix|…}
 
 ## Checklist (adaptar ao escopo)
@@ -66,22 +65,21 @@ tipo da spec: {feat|fix|…}
 
 ### Estrutura zero-context
 4. Global Constraints + Mapa presentes? (skeleton+)
-5. plan_depth registrado com critério plausível (`references/plan-depth.md`)? Limiar/híbrido sem override → Ambíguo.
-6. (fase-N) Cada task obrigatória tem Context pack + Interfaces + Steps?
-7. (fase-N/cross) Interfaces: Produces de Tn = Consumes de Tn+1 (nomes idênticos)?
+5. (fase-N) Cada task obrigatória tem Context pack + Interfaces + Steps?
+6. (fase-N/cross) Interfaces: assinatura só quando há consumidor; Produces de Tn = Consumes de Tn+1 (nomes idênticos)? Interfaces `—` sem consumidor = ok.
 
 ### Bite-size + Iron Law (fase-N only; cross só se spotting óbvio)
-8. Steps = 1 ação, alvo 2–5 min?
-9. Artefatos batem com plan_depth?
-   - snippets → snippet completo + comando + esperado
-   - contracts → assinaturas/Produces + teste (ou scaffold) completo; thin slice com teste completo; prosa só a frase permitida de `references/plan-depth.md`
-10. Placeholders proibidos? (TBD, "similar à T0X", prosa que não seja a frase permitida de `references/plan-depth.md`)
+7. Steps = 1 ação, alvo 2–5 min?
+8. Steps descrevem path + comportamento + verificação (comando + esperado) — **sem** corpo de função/classe/teste?
+9. Corpo de código nos Steps → **Crítico**
+10. Placeholders proibidos? (TBD, "similar à T0X", "adicionar validação" sem regras)
 
-### Executabilidade
-11. (fase-N) Dá para implementar UMA task só com Constraints + Mapa + aquela task?
-12. Paralelismo: Paralelo?=sim só com Onde disjunto?
-13. TDD: se tdd:true, Steps red→green (respeitando tdd_integracao)?
-14. (fase-N) Snippets/contratos parecem imitados do As Is / AGENTS — ou cheiram a API inventada?
+### Coordenação e executabilidade
+11. (fase-N) Dá para implementar UMA task só com Constraints + Mapa + aquela task (comportamento + Interfaces se travadas)?
+12. (cross / ≥2 tasks) Grafo ou ordem Depende de / Paralelo presente quando necessário?
+13. Paralelismo: Paralelo?=sim só com Onde disjunto?
+14. TDD: se tdd:true, Steps red→green com asserção em prosa (respeitando tdd_integracao) — sem fonte do teste?
+15. (fase-N) Desenho parece imitado do As Is / AGENTS — ou cheira a API inventada?
 
 ## Retornar (formato fixo)
 
@@ -93,8 +91,6 @@ tipo da spec: {feat|fix|…}
 
 **Melhoria:** (não bloqueia sozinha — lista; ou "nenhum")
 - …
-
-**plan_depth:** ok | questionável — {motivo} | N/A neste escopo
 
 **Zero-context:** ok | falha | N/A — {task(s) e por quê}
 

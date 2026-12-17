@@ -164,7 +164,7 @@ autor: @usuario
 
 <!-- Se < 5 tarefas, listar aqui (mesmo rigor zero-context quando o tipo exigir). Se ≥ 5, usar tasks.md -->
 
-> Quando o formato completo for obrigatório (`feat`/`refactor`/`perf`/`fix` multi-arquivo): incluir **Global Constraints**, **Mapa de arquivos**, **`plan_depth`**, e por task **Context pack** + **Interfaces** + **Steps** (ver `specs/templates/tasks-template.md` e `/sdd-04-plan`, `references/plan-depth.md`).
+> Quando o formato completo for obrigatório (`feat`/`refactor`/`perf`/`fix` multi-arquivo): incluir **Global Constraints**, **Mapa de arquivos**, e por task **Context pack** + **Interfaces** + **Steps** (ver `specs/templates/tasks-template.md` e `/sdd-04-plan`, `references/plan-task-format.md`). Sem corpo de código nos Steps. Interfaces só se necessário.
 
 ### Global Constraints
 
@@ -176,21 +176,14 @@ autor: @usuario
 |------|------|------------------|------|
 | | | | |
 
-### Profundidade (`plan_depth`)
-
-| Campo | Valor |
-|-------|-------|
-| **plan_depth** | `snippets` \| `contracts` |
-| **Critério** | ... |
-
 ### Task 01: Título
 
 - **Entregável:** ...
 - **Onde:** ...
 - **Depende de:** —
-- **Interfaces:** Consumes: … · Produces: …
+- **Interfaces:** `—` · ou Consumes/Produces se houver consumidor
 - **DoD:** ...
-- **Context pack / Steps:** (obrigatório conforme `/sdd-04-plan`, `references/plan-task-format.md`)
+- **Context pack / Steps:** path + comportamento + verificação (obrigatório conforme `/sdd-04-plan`, `references/plan-task-format.md`)
 
 ---
 

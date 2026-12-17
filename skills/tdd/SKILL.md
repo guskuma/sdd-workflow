@@ -73,8 +73,8 @@ Registrar evidência (skill **`verification`** ou bloco em `executions.md`).
 
 ## Integração SDD
 
-- **Plan:** DoD/Steps com ordem test-first quando `tdd: true`.
-- **Execute:** orquestrador e `prompt-implement.md` seguem esta skill; Estágio 2 do review valida diff teste + produção.
+- **Plan:** DoD/Steps com ordem test-first quando `tdd: true`; asserção em prosa — sem fonte do teste no plano.
+- **Execute:** orquestrador e `prompt-implement.md` seguem esta skill (escrevem o teste); Estágio 2 do review valida diff teste + produção.
 - **Debug:** após causa raiz, se `tdd: true`, regressão com teste do sintoma (ver skill **`debugging`** + **`verification`**).
 
 ## Saída esperada

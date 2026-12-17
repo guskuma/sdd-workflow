@@ -9,10 +9,14 @@ Você implementa APENAS a task {TN} da spec em {caminho-pasta-spec}.
 {copiar integral de tasks.md — seção Context pack da task}
 
 ## Interfaces
-{copiar integral — Consumes / Produces; se ausente e o tipo exige, ESCALAR ao orquestrador}
+{copiar integral — Consumes / Produces}
+- Interfaces `—` (ou ausentes quando o formato curto não exige) = ok; NÃO escalar só por isso.
+- Se o tipo exige Interfaces e há consumidor sem assinatura → ESCALAR ao orquestrador.
 
 ## Steps
 {copiar integral de tasks.md — seção Steps da task}
+
+Os Steps descrevem path, comportamento e verificação — sem corpo de código. Você escreve o fonte no Execute, respeitando Onde, comportamento, restrições e Interfaces travadas.
 
 ## Restrições
 {Global Constraints da tasks.md + bullets relevantes de spec.md §2}
@@ -23,6 +27,7 @@ Você implementa APENAS a task {TN} da spec em {caminho-pasta-spec}.
 - Shadow code (fora da spec/plano)
 - Commits (só se o dev pedir explicitamente)
 - Alterar build files, migrations ou config compartilhada (salvo se "Onde" incluir)
+- Quebrar assinatura travada em Interfaces, restrição ou comportamento descrito no Step
 
 ## Convenções
 - Seguir as convenções de código e o AGENTS.md do projeto
@@ -34,6 +39,10 @@ Você implementa APENAS a task {TN} da spec em {caminho-pasta-spec}.
 - Se já escreveu produção antes do RED: apagar e recomeçar pelo teste
 - Ciclo: red → green → refactor; evidência de cada passo
 - Integrações excluídas em AGENTS.md: test-first N/A salvo tdd_integracao opt-in
+
+## Desvio vs implementação
+- Escrever o corpo que realiza o comportamento do Step **não** é desvio.
+- Desvio = quebrar assinatura travada, restrição, comportamento descrito, ou sair de Onde — aí ESCALAR, não implementar o desvio.
 
 ## Ao terminar, retornar
 1. **Status:** DONE | DONE_WITH_CONCERNS | NEEDS_CONTEXT | BLOCKED

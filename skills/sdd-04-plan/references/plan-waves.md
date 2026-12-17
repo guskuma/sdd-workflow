@@ -27,7 +27,7 @@ Sem `Task`: o orquestrador detalha uma fase por vez no arquivo e faz a segunda p
 
 ```
 Onda 0 — Skeleton
-  Constraints + Mapa + plan_depth + Fases (IDs/títulos) + Progresso do Plan
+  Constraints + Mapa + Fases (IDs/títulos) + Progresso do Plan
   → review escopo=skeleton
   → checkpoint
 
@@ -86,3 +86,4 @@ Não reler o chat antigo. Só disco + material da onda.
 | "`planned` após Fase 1" | Só após o cross |
 | "Revisor lê tasks.md inteiro sempre" | Escopo `skeleton` / `fase-N` / `cross` |
 | "Confiar no summary sem reler o arquivo" | Reler `tasks.md` após DONE |
+| "Planejador cola corpo no Step" | Corpo = Crítico; só desenho + Interfaces se necessário |

@@ -12,16 +12,15 @@ description: >-
 
 Backlog executável e **bem fundamentado**: 1 task = 1 entregável, dependências explícitas, fases quando necessário. Premissa **zero-context / bite-sized**: o executor (subagente ou dev) implementa só com a task — sem histórico do chat.
 
-**Iron Law (Steps de código):**
+**Iron Law (Steps):**
 
 ```
-NENHUM STEP DE CÓDIGO SEM ARTEFATO EXECUTÁVEL SUFICIENTE PARA O plan_depth
+NENHUM CORPO DE FUNÇÃO, CLASSE OU TESTE NOS STEPS
 ```
 
-- **`snippets`** (default em mudança incremental): snippet **completo** + comando + output esperado.
-- **`contracts`** (greenfield / bootstrap): assinaturas (Interfaces) + artefato que trava comportamento (teste completo ou scaffold verificável) + comando + output esperado — **sem** exigir corpo completo de todo módulo no Plan.
+O plano é o **desenho**: arquivos, comportamento, restrições, o que não fazer. Assinaturas em **Interfaces** só quando outra task (ou a spec) precisa daquele nome. O corpo do código nasce no `/sdd-06-execute`.
 
-(Quando Context pack + Steps forem obrigatórios para o `tipo` — ver [`references/plan-task-format.md`](./references/plan-task-format.md) e [`references/plan-depth.md`](./references/plan-depth.md).)
+(Quando Context pack + Steps forem obrigatórios para o `tipo` — ver [`references/plan-task-format.md`](./references/plan-task-format.md).)
 
 ## Contexto do projeto
 
@@ -34,8 +33,8 @@ Se o plano incluir schema, migrations ou indexes **PostgreSQL** → invocar **`p
 - Análise de consequências intencionais e não intencionais
 - Feature flag já decidida no Specify, detalhada em task (sem editar `AGENTS.md`)
 - `tasks.md` se ≥ 5 tarefas **com fases de implementação**; senão, tasks em `spec.md` §5
-- **Global Constraints**, **Mapa de arquivos**, **`plan_depth`**, tasks com **Interfaces** + Context pack + Steps (quando exigido)
-- Dependências e paralelismo explícitos
+- **Global Constraints**, **Mapa de arquivos**, tasks com **Interfaces** + Context pack + Steps (quando exigido)
+- Dependências e paralelismo explícitos (Plano de execução quando necessário)
 - `executions.md` inicializado
 - Plan em ondas só quando [`references/plan-waves.md`](./references/plan-waves.md) exigir
 
@@ -52,12 +51,12 @@ Aplica-se a **qualquer mudança** rastreável em spec. Ajustar a profundidade do
 
 ## Postura do agente (obrigatório)
 
-- Seja **detalhista**: aponte arquivos, classes e métodos; **mostre trechos de código** quando isso tornar o plano mais claro.
-- Assuma executor **habilidoso** mas **sem contexto** do chat/domínio/tooling e com gosto de teste/design **a orientar** (Steps mostram o como).
+- Seja **detalhista**: aponte arquivos, classes e métodos; descreva o **comportamento** esperado — sem colar corpo de código.
+- Assuma executor **habilidoso** mas **sem contexto** do chat/domínio/tooling: Context pack + Interfaces (se houver) + Steps bastam.
 - Se houver **dúvidas**, **pergunte ao dev antes** de fechar o plano.
 - **Não tenha pressa**: analise o código e a spec com calma.
 - **Revise** achados e propostas antes de entregar.
-- Não implementar código nesta fase.
+- Não implementar código nesta fase (nem no disco de produção, nem como fonte nos Steps).
 
 ## Passos
 
@@ -82,7 +81,7 @@ Considerar dependências externas e subsistemas listados em `AGENTS.md` (integra
 `tdd` e `tdd_integracao` já foram decididos no `/sdd-03-specify`. Não reabrir.
 
 - `tdd: tbd` → **parar** e voltar ao 03.
-- `tdd: true` → skill **`tdd`**. DoD e Steps na ordem teste falhando → implementação mínima → refactor. Integração com `tdd_integracao: fora` não exige test-first.
+- `tdd: true` → skill **`tdd`**. DoD e Steps na ordem teste falhando → implementação mínima → refactor. A asserção fica em prosa; o fonte do teste nasce no Execute. Integração com `tdd_integracao: fora` não exige test-first.
 - `tdd: false` → não impor test-first. O gate do `AGENTS.md` continua.
 
 ### 3. Feature flags
@@ -101,11 +100,10 @@ Ler `feature_flag` do frontmatter. A decisão é do `/sdd-03-specify`. Este pass
 
 1. **Global Constraints** — bullets com valores **verbatim** da spec §2 (restrições) + restrições padrão do `AGENTS.md` que se aplicam a **todas** as tasks. O Context pack referencia; não redescobre.
 2. **Mapa de arquivos** — tabela path → responsabilidade (criar/modificar/teste). Trava o corte das tasks: arquivos que mudam juntos ficam na mesma task ou com Interfaces explícitas; preferir arquivos focados.
-3. **`plan_depth`** — decidir e registrar conforme [`references/plan-depth.md`](./references/plan-depth.md) **antes** de escrever Steps.
-4. Só então decompor em tasks.
+3. Só então decompor em tasks.
 
 - Cada task: entregável verificável (classe, endpoint, teste, flag, doc) — menor unidade com ciclo de teste + review próprio.
-- Campos: **Onde**, **Depende de**, **Bloqueia**, **Interfaces**, **DoD**, RF/US vinculada; opcional **Profundidade** (override de `plan_depth`).
+- Campos: **Onde**, **Depende de**, **Bloqueia**, **Interfaces**, **DoD**, RF/US vinculada.
 - O DoD padrão inclui o gate iterativo de `AGENTS.md`.
 - Tasks alinhadas à **abordagem escolhida** em `spec.md` §2 (Abordagens consideradas).
 - O DoD pode referenciar os **critérios de sucesso** da spec quando aplicável.
@@ -126,20 +124,23 @@ Não escrever Steps, não abrir onda e não rodar o gate de memória. Ler o arqu
 
 | Passo | Arquivo |
 |-------|---------|
-| `plan_depth` e a frase permitida de `contracts` | [`references/plan-depth.md`](./references/plan-depth.md) |
 | Formato da task (Context pack, Interfaces, Steps) | [`references/plan-task-format.md`](./references/plan-task-format.md) |
 | Ondas (só se um gatilho de lá casar) | [`references/plan-waves.md`](./references/plan-waves.md) |
 | Self-review + compliance | [`references/plan-review.md`](./references/plan-review.md) |
 
 Prompts de subagente: [`prompt-plan-phase.md`](./prompt-plan-phase.md), [`prompt-plan-compliance.md`](./prompt-plan-compliance.md).
 
-**Se ondas aplicarem:** nesta etapa, só o skeleton (Constraints + Mapa + `plan_depth` + tabela de Fases). O detalhe das tasks segue `plan-waves.md`.
+**Se ondas aplicarem:** nesta etapa, só o skeleton (Constraints + Mapa + tabela de Fases). O detalhe das tasks segue `plan-waves.md`.
 
 ### 5. Plano de execução
+
+Obrigatório quando há **duas ou mais tasks**, dependência entre tasks, ou `Paralelo? = sim`. Uma task só: sem grafo de agentes.
 
 - Grafo de dependências (texto ou mermaid).
 - O que pode rodar em **paralelo** — skill `parallel-execution` quando **Paralelo? = sim** e **Onde** disjunto.
 - Ordem sugerida de `/sdd-06-execute` ou `parallel-execution` por fase.
+
+Ordem entre tasks **não** exige assinatura nova em Interfaces. Assinatura só quando outra task consome o símbolo (ver `plan-task-format.md`).
 
 ### 6. Finalização
 
@@ -153,6 +154,14 @@ Prompts de subagente: [`prompt-plan-phase.md`](./prompt-plan-phase.md), [`prompt
 ## Desvios e shadow code
 
 Se o plano exigir algo **fora** dos goals/non-goals da spec ou que **viole restrições** (ver `specs/templates/sdd-restricoes.md` e `AGENTS.md`): **parar**, explicar ao dev e só incluir após **consenso** e atualização de `spec.md` (voltar a Specify se necessário).
+
+## Red flags
+
+| Racionalização | Realidade |
+|----------------|-----------|
+| "Zero-context precisa do fonte no Step" | Context pack + Interfaces (se houver) + comportamento no Step bastam; o corpo é do Execute |
+| "Sem snippet o compliance falha" | Corpo no Step é Crítico; ausência de corpo é o esperado |
+| "Sempre travar assinatura" | Interfaces `—` quando não há consumidor; falha só se faltar assinatura com consumidor |
 
 ## Saída esperada
 

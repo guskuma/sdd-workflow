@@ -42,9 +42,9 @@ Dependências externas e integrações: `AGENTS.md`.
    - [ ] `tdd` e `tdd_integracao` são os do Specify, e o plano não os reabre
    - [ ] Aprovo iniciar o Execute
 4. Sem ✅ do plan compliance no escopo final → não sugerir Execute.
-5. Se o critério de `plan_depth` parecer errado → questionar antes de aprovar. Isso reabre o gate (passo 6).
+5. Se o plano colar **corpo de código** nos Steps, ou faltar **encaixe** (assinatura) quando outra task consome o símbolo → questionar antes de aprovar. Isso reabre o gate (passo 6).
 6. Se o dev pedir ajustes → editar spec/tasks, **não codar**.
-   - Edição em **Steps**, **Interfaces**, **Mapa de arquivos** ou **`plan_depth`**: `status` permanece `planned`. Rodar de novo o gate de [`plan-review.md`](../sdd-04-plan/references/plan-review.md) no escopo tocado. Sem ✅, não gravar `approved`.
+   - Edição em **Steps**, **Interfaces** ou **Mapa de arquivos**: `status` permanece `planned`. Rodar de novo o gate de [`plan-review.md`](../sdd-04-plan/references/plan-review.md) no escopo tocado. Sem ✅, não gravar `approved`.
    - Edição só de goal, US ou non-goal, sem esses campos: não rerodar o gate.
 7. Quando o dev aprovar por escrito no chat, gravar os dois:
    - `spec.md`: `status: approved` (obrigatório — anotação só em `executions.md` não libera o Execute)
@@ -65,7 +65,7 @@ Dependências externas e integrações: `AGENTS.md`.
 |----------------|-----------|
 | "O dev concordou no chat; anoto e sigo" | Sem `status: approved` o Execute recusa |
 | "`in-review` já comunica aprovação" | O valor vigente é `approved` |
-| "Ajustei Steps e já aprovei" | Steps, Interfaces, mapa ou `plan_depth` rerodam o gate antes de `approved` |
+| "Ajustei Steps e já aprovei" | Steps, Interfaces ou mapa rerodam o gate antes de `approved` |
 
 ## Saída esperada
 
