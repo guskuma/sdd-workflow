@@ -39,9 +39,13 @@ Restrições padrão do repositório: `AGENTS.md`. Convenção geral: `specs/tem
 3. **Abordagens (2–3 opções)** — quando a matriz exigir:
    - Comparar caminhos plausíveis na tabela; indicar **recomendação** e marcar **escolhida** após alinhamento com o dev
    - Se só um caminho razoável: `N/A — abordagem única` + justificativa em uma frase
-   - Apresentar trade-offs de forma conversacional; liderar com a recomendação e o porquê
+   - Apresentar trade-offs de forma conversacional. A pergunta traz a resposta sugerida; "sim" aceita essa resposta (mesma regra da entrevista, passo 5)
 4. **Gate de decomposição** — a decisão vinculante está em **Decisões vinculantes**. Não definir `status: specified` sem ela.
-5. **Uma pergunta por vez** — para lacunas em RF, edge cases, restrições ou abordagens; preferir múltipla escolha; não enviar várias perguntas na mesma mensagem
+5. **Entrevista** — uma pergunta por mensagem, para a decisão que ainda está aberta. Não enviar várias perguntas na mesma mensagem.
+   - **Árvore.** A pergunta só entra se as decisões de que ela depende já estão fechadas. Ramos: RF, restrições, edge cases, abordagens, decomposição, TDD e feature flag. Abordagens (passo 3) é um ramo, não a entrevista inteira. Árvore completa quando a matriz pede abordagens ou `design.md` (`feat`, `refactor`, `perf` com trade-off). Com caminho único (`fix` sem trade-off, `chore` / `docs`): só a decisão que ainda está aberta; não abrir ramo especulativo.
+   - **Recomendação.** A pergunta traz a resposta sugerida. "Sim" aceita essa resposta.
+   - **Fato não se pergunta.** Stack, gate, contratos e o As Is vêm do `AGENTS.md`, do código e do §1. Perguntar é decisão.
+   - **Portão.** Sem `specified` e sem sugerir `/sdd-04-plan` até o dev confirmar o entendimento (passo 9).
 6. Preencher **§4 User stories** (Como/Quero/Para + critérios de aceite)
 7. Se a complexidade for alta: criar `design.md` (`specs/templates/design-template.md`) → fluxo **incremental** (blocos 1–3 com OK do dev após cada bloco); linkar em §3
    - Cobrir conforme a complexidade: arquitetura, componentes, fluxo de dados, erros, teste
@@ -59,7 +63,7 @@ Se o To Be revelar escopo diferente do registrado em **Por quê?**, refinar com 
 
 ## Decisões vinculantes (antes de `specified`)
 
-O 01 deixa `tdd`, `tdd_integracao` e `feature_flag` como `tbd`. Fechar os três aqui, com o To Be na mesa. Sem `tbd` no frontmatter ao gravar `specified`.
+O 01 deixa `tdd`, `tdd_integracao` e `feature_flag` como `tbd`. Fechar os três aqui, com o To Be na mesa. Sem `tbd` no frontmatter ao gravar `specified`. Cada uma segue a entrevista (passo 5): uma por mensagem, com resposta sugerida que o "sim" aceita. Não perguntar fato que o §1 ou o `AGENTS.md` já tenha.
 
 1. **Decomposição** — se goals/RF indicarem ≥2 subsistemas ou entregáveis desacoplados (ou o 02 anotou isso em Lacunas): o dev escolhe uma spec, N specs ou fases. Se forem N specs, criar a pasta seguinte e registrar o corte em **Escopo da entrega**.
 2. **TDD** — perguntar sim ou não. Gravar `tdd: true` ou `tdd: false`. Se `true` e o To Be tocar integração excluída em `AGENTS.md`: avisar que fica fora por padrão e perguntar o opt-in. Gravar `tdd_integracao: fora` ou `incluir: area1,area2`. Se `false`, gravar `tdd_integracao: fora`.
@@ -87,6 +91,9 @@ Se o To Be ou `design.md` incluir modelo de dados, tabelas ou migrations **Postg
 | "É óbvio, vamos pro plan" | Confirmação do To Be é obrigatória |
 | "Spec curta não precisa de auto-revisão" | Placeholders e contradições nascem aí |
 | "Já perguntei tudo de uma vez" | Uma pergunta por mensagem |
+| "Vou perguntar o que o As Is já diz" | Fato se lê; decisão se pergunta |
+| "A próxima pergunta depende desta" | Vai para a mensagem seguinte |
+| "Pergunta aberta, o dev elabora" | Recomendação na pergunta; sim aceita |
 | "Design depois, na implementação" | Se a complexidade pediu `design.md`, fechar blocos aqui |
 
 ## Saída esperada

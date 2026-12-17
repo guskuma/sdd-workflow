@@ -17,6 +17,12 @@ Ao mudar comportamento, suba a versão em **todos** os manifestos (`plugin.json`
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-17
+
+### Changed
+
+- `/sdd-03-specify`: entrevista do To Be em uma pergunta por mensagem. A pergunta só entra se as decisões de que ela depende já estão fechadas (RF, restrições, edge cases, abordagens, decomposição, TDD, feature flag). Traz a resposta sugerida; "sim" aceita. Fatos do §1 e do `AGENTS.md` não voltam como pergunta. `specified` continua só depois da confirmação. Árvore completa quando a matriz pede abordagens ou `design.md`; caminho único pergunta só a decisão ainda aberta.
+
 ## [2.0.0] - 2026-12-17
 
 ### Breaking
